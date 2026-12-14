@@ -91,3 +91,34 @@ df_clean = df.dropna(subset=["Brand", "Model"], how="all")
 df_clean.shape
 # We are remained with 22836, which means 24971-22836 = 2135 rows are dropped.
 ```
+
+### Step 2: Dropping the duplicated rows:
+
+```
+df_clean.duplicated().sum()
+# Shows all the sum of duplicate values.
+
+df_clean[df_clean.duplicated()]
+# Shows all the rows with duplicate values in table form except the first occurence.
+
+df_clean = df_clean.drop_duplicates()
+# This will drop all duplicates which match the rows with all columns
+```
+
+### Step 3: Dropping the rows when values that doesnt makes sense:
+
+```
+df_clean = df_clean[df_clean["Price"] >= 20000]
+# Dropping fields where price is less than 20000 pkr because that price is probably wrong.
+# This will also remove negative values in price.
+```
+
+### Step 4: Rename columns to clear, simple names:
+
+- Renaming "Installement/Leasing" to "EMI" because its short and clear.
+
+```
+df_clean["Transaction Type"] = df_clean["Transaction Type"].replace({
+    "Installment/Leasing": "EMI"
+})
+```
